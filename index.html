@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TasteVille | Smart Dining</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <h2>🍽 Taste<span>Ville</span></h2>
+        <div>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#order">My Order</a>
+            <a href="#feedback">Feedback</a>
+        </div>
+    </nav>
+</header>
+
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tag">✦ A NEW WAY TO EXPERIENCE FOOD</p>
+        <h1>Where Every Bite<br>Becomes a <span>Memory.</span></h1>
+        <p>
+            Discover delicious flavours, explore our special menu
+            and enjoy a smarter dining experience.
+        </p>
+        <a href="#menu" class="main-btn">Explore Menu →</a>
+    </div>
+    <div class="hero-food">🍕</div>
+</section>
+
+<section class="features">
+    <div>🥗 <h3>Fresh Ingredients</h3><p>Quality in every bite</p></div>
+    <div>👨‍🍳 <h3>Expert Chefs</h3><p>Made with passion</p></div>
+    <div>⚡ <h3>Quick Service</h3><p>Less waiting, more eating</p></div>
+    <div>🧾 <h3>Smart Billing</h3><p>Instant digital bills</p></div>
+</section>
+
+<section class="menu section" id="menu">
+    <p class="tag">OUR SPECIAL COLLECTION</p>
+    <h2>Explore Our <span>Menu</span></h2>
+    <p class="sub">Handpicked dishes made to satisfy your cravings.</p>
+
+    <div class="categories">
+        <button onclick="filterMenu('All')">All</button>
+        <button onclick="filterMenu('Starters')">Starters</button>
+        <button onclick="filterMenu('Main Course')">Main Course</button>
+        <button onclick="filterMenu('Desserts')">Desserts</button>
+        <button onclick="filterMenu('Drinks')">Drinks</button>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Food Item</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="menuList">
+                <tr><td>🍟 Crispy French Fries</td><td>Starters</td><td>₹99</td>
+                <td><button class="add-btn" onclick="addItem('Crispy French Fries',99)">Add +</button></td></tr>
+
+                <tr><td>🍗 Chicken Nuggets</td><td>Starters</td><td>₹149</td>
+                <td><button class="add-btn" onclick="addItem('Chicken Nuggets',149)">Add +</button></td></tr>
+
+                <tr><td>🍕 Margherita Pizza</td><td>Main Course</td><td>₹199</td>
+                <td><button class="add-btn" onclick="addItem('Margherita Pizza',199)">Add +</button></td></tr>
+
+                <tr><td>🍔 Classic Burger</td><td>Main Course</td><td>₹149</td>
+                <td><button class="add-btn" onclick="addItem('Classic Burger',149)">Add +</button></td></tr>
+
+                <tr><td>🍝 White Sauce Pasta</td><td>Main Course</td><td>₹179</td>
+                <td><button class="add-btn" onclick="addItem('White Sauce Pasta',179)">Add +</button></td></tr>
+
+                <tr><td>🍰 Chocolate Brownie</td><td>Desserts</td><td>₹89</td>
+                <td><button class="add-btn" onclick="addItem('Chocolate Brownie',89)">Add +</button></td></tr>
+
+                <tr><td>🍨 Vanilla Ice Cream</td><td>Desserts</td><td>₹69</td>
+                <td><button class="add-btn" onclick="addItem('Vanilla Ice Cream',69)">Add +</button></td></tr>
+
+                <tr><td>🥤 Cold Coffee</td><td>Drinks</td><td>₹99</td>
+                <td><button class="add-btn" onclick="addItem('Cold Coffee',99)">Add +</button></td></tr>
+
+                <tr><td>🍋 Fresh Lime Juice</td><td>Drinks</td><td>₹59</td>
+                <td><button class="add-btn" onclick="addItem('Fresh Lime Juice',59)">Add +</button></td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="order section" id="order">
+    <p class="tag">YOUR DINING EXPERIENCE</p>
+    <h2>Your <span>Order</span></h2>
+
+    <div class="order-box">
+        <div id="cartItems">
+            <p class="empty">Your cart is empty. Add something delicious!</p>
+        </div>
+
+        <div class="total">
+            <p>Subtotal: <span id="subtotal">₹0</span></p>
+            <p>GST (5%): <span id="tax">₹0</span></p>
+            <h3>Total Amount: <span id="grandTotal">₹0</span></h3>
+        </div>
+
+        <button class="main-btn" onclick="generateBill()">
+            Generate My Bill →
+        </button>
+    </div>
+</section>
+
+<section class="bill-section section" id="billSection">
+    <div class="bill" id="bill">
+        <h2>🍽 TasteVille</h2>
+        <p>YOUR DIGITAL BILL</p>
+        <hr>
+        <p id="billDate"></p>
+        <div id="billDetails"></div>
+        <hr>
+        <div id="billTotal"></div>
+        <h3>Thank You for Dining With Us!</h3>
+        <p>Delicious moments, unforgettable memories.</p>
+        <button class="main-btn" onclick="window.print()">Print Bill 🖨</button>
+    </div>
+</section>
+
+<section class="feedback section" id="feedback">
+    <p class="tag">WE VALUE YOUR EXPERIENCE</p>
+    <h2>Share Your <span>Feedback</span></h2>
+    <p class="sub">Your opinion helps us serve you better.</p>
+
+    <form id="feedbackForm">
+        <input type="text" id="customerName"
+               placeholder="Your Name">
+        <select id="rating">
+            <option value="">Select Your Rating</option>
+            <option value="Excellent ⭐⭐⭐⭐⭐">Excellent</option>
+            <option value="Very Good ⭐⭐⭐⭐">Very Good</option>
+            <option value="Good ⭐⭐⭐">Good</option>
+            <option value="Average ⭐⭐">Average</option>
+        </select>
+        <textarea id="message"
+                  placeholder="Write your experience..."></textarea>
+        <button type="submit" class="main-btn">Submit Feedback →</button>
+    </form>
+
+    <div id="feedbackList"></div>
+</section>
+
+<footer>
+    <h2>🍽 TasteVille</h2>
+    <p>Good Food. Great Mood. Smart Experience.</p>
+    <p>© 2026 TasteVille | Created with ❤️</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
